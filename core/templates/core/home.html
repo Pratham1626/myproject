@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IPL Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+        }
+        h1 {
+            color: #1e3a8a;
+        }
+        .menu {
+            margin-top: 40px;
+        }
+        .menu a {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px 25px;
+            text-decoration: none;
+            background: #1e3a8a;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .menu a:hover {
+            background: #0f2557;
+        }
+        .admin {
+            background: #15803d;
+        }
+        .admin:hover {
+            background: #166534;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🏏 IPL Information Dashboard</h1>
+<p>Select a section to explore IPL details</p>
+
+<div class="menu">
+    <a href="{% url 'teams' %}">Teams</a>
+    <a href="{% url 'captains' %}">Captains</a>
+    <a href="{% url 'venue' %}">Venues</a>
+    <a href="{% url 'owner' %}">Owners</a>
+    <a href="{% url 'stats' %}">Stats</a>
+    <a href="/admin/" class="admin">Admin</a>
+</div>
+
+</body>
+</html>

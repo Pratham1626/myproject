@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IPL All-Time Team Stats</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #1e3a8a;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .strong {
+            color: green;
+            font-weight: bold;
+        }
+        .average {
+            color: orange;
+            font-weight: bold;
+        }
+        .weak {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🏏 IPL All-Time Team Statistics</h1>
+
+<table>
+    <tr>
+        <th>Team</th>
+        <th>Matches</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Titles</th>
+        <th>Strength</th>
+    </tr>
+
+    {% for team in teams %}
+    <tr>
+        <td>{{ team.name }}</td>
+        <td>{{ team.matches }}</td>
+        <td>{{ team.wins }}</td>
+        <td>{{ team.losses }}</td>
+        <td>{{ team.titles }}</td>
+        <td>
+            {% if team.titles >= 4 %}
+                <span class="strong">Strong 💪</span>
+            {% elif team.titles >= 1 %}
+                <span class="average">Average ⚖️</span>
+            {% else %}
+                <span class="weak">Weak ❌</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

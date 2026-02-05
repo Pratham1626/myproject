@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Owners</title>
+</head>
+<body>
+
+<h1>Team Owners</h1>    
+<ul>
+    {% for item in owners %}
+        <li>
+            <strong>{{ item.team }}</strong> —
+            Owner: {{ item.owner }}
+        </li>
+    {% empty %}
+        <li>No owners found</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

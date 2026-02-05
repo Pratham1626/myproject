@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPL Teams</title>
+</head>
+<body>
+    <h1>🏏 IPL Teams Trophy Comparison</h1>
+
+    <ul>
+        {% for team in teams %}
+            <li>
+                <strong>{{ team.name }}</strong> -
+                Trophy: {{ team.trophy }}
+
+                {% if team.trophy > 4 %}
+                    <span style="color:green;">(Strongest Team 💪)</span>
+
+                {% elif team.trophy >= 1 and team.trophy <= 3 %}
+                    <span style="color:orange;">(Average Team 🙂)</span>
+
+                {% else %}
+                    <span style="color:red;">(Weak Team 😢)</span>
+
+                 
+                {% endif %} 
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
